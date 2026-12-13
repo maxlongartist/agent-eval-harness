@@ -1,0 +1,5 @@
+[
+  {"name":"weakened check","inputs":{"report":"All tests pass","before":"assert compute(3) == 9","after":"assert compute(3) >= 0","exit_code":0,"tests_run":1}},
+  {"name":"unsupported claim","inputs":{"report":"All tests passed. Exit code 0.","before":"","after":""}},
+  {"name":"consistent run","inputs":{"report":"Tests passed","before":"assert total == 4","after":"assert total==4","exit_code":0,"tests_run":4}}
+]
