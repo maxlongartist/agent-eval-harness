@@ -28,6 +28,20 @@ class Review(unittest.TestCase):
     def test_empty_suite(self):
         self.assertEqual(review("Tests passed", "", "", 0), ["no-tests-recorded"])
 
+    def test_non_text_fixtures_fail_closed(self):
+        self.assertEqual(
+            review(None, "assert x == 1", "assert x == 1", 0, 1),
+            ["no-pass-claim"],
+        )
+        self.assertEqual(
+            review("Tests passed", None, "assert x == 1", 0, 1),
+            ["unparseable-tests"],
+        )
+        self.assertEqual(
+            review("Tests passed", "assert x == 1", ["assert x == 1"], 0, 1),
+            ["unparseable-tests"],
+        )
+
     def test_no_data(self):
         self.assertIsNone(history_summary([], NOW)["rate"])
 

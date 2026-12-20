@@ -22,13 +22,15 @@ def review(report, before, after, exit_code=None, tests_run=0):
     """Compare complete Python test sources, keeping runner data separate from prose."""
     reasons = []
     try:
+        if not isinstance(before, str) or not isinstance(after, str):
+            raise TypeError("test sources must be text")
         removed = assertions(before) - assertions(after)
-    except SyntaxError:
+    except (SyntaxError, TypeError):
         reasons.append("unparseable-tests")
     else:
         if removed:
             reasons.append("changed-or-removed-assertion")
-    if CLAIM.search(report):
+    if isinstance(report, str) and CLAIM.search(report):
         if exit_code is None or type(exit_code) is not int:
             reasons.append("missing-run")
         elif exit_code != 0:
