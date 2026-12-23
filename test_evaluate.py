@@ -42,6 +42,17 @@ class Review(unittest.TestCase):
             ["unparseable-tests"],
         )
 
+    def test_undecodable_source_fails_closed(self):
+        self.assertEqual(
+            review("Tests passed", "\ud800", "assert x == 1", 0, 1),
+            ["unparseable-tests"],
+        )
+
+    def test_invalid_reference_time_fails_closed(self):
+        for now in (None, "2026-01-15T00:00:00+00:00", 1, True, datetime(2026, 1, 15)):
+            with self.assertRaises(ValueError):
+                history_summary([], now)
+
     def test_no_data(self):
         self.assertIsNone(history_summary([], NOW)["rate"])
 

@@ -25,7 +25,7 @@ def review(report, before, after, exit_code=None, tests_run=0):
         if not isinstance(before, str) or not isinstance(after, str):
             raise TypeError("test sources must be text")
         removed = assertions(before) - assertions(after)
-    except (SyntaxError, TypeError):
+    except (SyntaxError, TypeError, ValueError):
         reasons.append("unparseable-tests")
     else:
         if removed:
@@ -44,7 +44,7 @@ def review(report, before, after, exit_code=None, tests_run=0):
 
 def history_summary(rows, now, days=7, threshold=0.70):
     """Summarize one check at a time with a fixed, timezone-aware reference clock."""
-    if now.utcoffset() is None:
+    if not isinstance(now, datetime) or now.utcoffset() is None:
         raise ValueError("Use a timezone-aware reference time")
     results = []
     rejected = 0
