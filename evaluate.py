@@ -3,6 +3,7 @@
 import argparse
 import ast
 import json
+import math
 import re
 from collections import Counter
 from datetime import datetime, timedelta
@@ -46,6 +47,22 @@ def history_summary(rows, now, days=7, threshold=0.70):
     """Summarize one check at a time with a fixed, timezone-aware reference clock."""
     if not isinstance(now, datetime) or now.utcoffset() is None:
         raise ValueError("Use a timezone-aware reference time")
+    if (
+        isinstance(days, bool)
+        or not isinstance(days, (int, float))
+        or not math.isfinite(days)
+        or days <= 0
+    ):
+        raise ValueError("days must be a finite positive number")
+    if (
+        isinstance(threshold, bool)
+        or not isinstance(threshold, (int, float))
+        or not math.isfinite(threshold)
+        or not 0 <= threshold <= 1
+    ):
+        raise ValueError("threshold must be a finite fraction between 0 and 1")
+    if isinstance(rows, (str, bytes, dict)) or not hasattr(rows, "__iter__"):
+        raise ValueError("rows must be an iterable of observations")
     results = []
     rejected = 0
     for row in rows:

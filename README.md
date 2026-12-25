@@ -14,7 +14,7 @@ With Python 3.11+, run `python3 evaluate.py cases.json`. The [fixtures](cases.js
 | Prose claims exit code zero, runner evidence missing | missing-run |
 | Formatting change, successful run with tests | No flags |
 
-Run `python3 -m unittest -v` for the [regression suite](test_evaluate.py). The [history summary](evaluate.py) computes a seven-day pass rate per input series. It rejects malformed and future observations. Fewer than three valid samples suppress alerts. Empty history returns an unknown rate. This corrects the earlier implementation, which reported 100% for a check that had never run.
+Run `python3 -m unittest -v` for the [regression suite](test_evaluate.py). The [history summary](evaluate.py) computes a seven-day pass rate per input series. It rejects malformed and future observations, invalid window and threshold settings, and invalid row containers. Fewer than three valid samples suppress alerts. Empty history returns an unknown rate. This corrects the earlier implementation, which reported 100% for a check that had never run.
 
 ## Limits
 

@@ -75,3 +75,16 @@ class Review(unittest.TestCase):
                 "alert"
             ]
         )
+
+    def test_invalid_history_parameters_fail_closed(self):
+        for days in (0, -1, float("nan"), float("inf"), True, "7", None):
+            with self.subTest(days=days), self.assertRaises(ValueError):
+                history_summary([], NOW, days=days)
+        for threshold in (-0.1, 1.1, float("nan"), float("inf"), True, "0.7", None):
+            with self.subTest(threshold=threshold), self.assertRaises(ValueError):
+                history_summary([], NOW, threshold=threshold)
+        for rows in (None, "abc", {}):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                history_summary(rows, NOW)
+        self.assertIsNone(history_summary((), NOW, days=0.5, threshold=0.0)["rate"])
+        self.assertIsNone(history_summary([], NOW, threshold=1.0)["rate"])
