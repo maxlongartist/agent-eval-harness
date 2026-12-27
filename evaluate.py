@@ -26,7 +26,7 @@ def review(report, before, after, exit_code=None, tests_run=0):
         if not isinstance(before, str) or not isinstance(after, str):
             raise TypeError("test sources must be text")
         removed = assertions(before) - assertions(after)
-    except (SyntaxError, TypeError, ValueError):
+    except (SyntaxError, TypeError, ValueError, RecursionError, MemoryError):
         reasons.append("unparseable-tests")
     else:
         if removed:

@@ -18,4 +18,4 @@ Run `python3 -m unittest -v` for the [regression suite](test_evaluate.py). The [
 
 ## Limits
 
-The comparison detects changed checks, including legitimate refactors. It cannot prove semantic equivalence or detect every way tests can be skipped. Supply runner evidence from a trusted source. A clean result only means these checks raised no flags. No model access, private traces or agent configuration are required.
+The comparison detects changed checks, including legitimate refactors. Deeply nested or oversized test sources are reported as `unparseable-tests` instead of crashing the review. It cannot prove semantic equivalence or detect every way tests can be skipped. Supply runner evidence from a trusted source. A clean result only means these checks raised no flags. No model access, private traces or agent configuration are required.
