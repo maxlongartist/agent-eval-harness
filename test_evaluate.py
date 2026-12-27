@@ -88,3 +88,13 @@ class Review(unittest.TestCase):
                 history_summary(rows, NOW)
         self.assertIsNone(history_summary((), NOW, days=0.5, threshold=0.0)["rate"])
         self.assertIsNone(history_summary([], NOW, threshold=1.0)["rate"])
+
+    def test_out_of_range_history_windows_fail_closed(self):
+        rows = [{"timestamp": NOW.isoformat(), "passed": True}]
+        for days in (1e12, 1e300, 10**400):
+            with self.subTest(days=days), self.assertRaises(ValueError):
+                history_summary(rows, NOW, days=days)
+        with self.assertRaises(ValueError):
+            history_summary([], NOW, threshold=10**400)
+        with self.assertRaises(ValueError):
+            history_summary([], datetime(1, 1, 2, tzinfo=timezone.utc))

@@ -43,26 +43,32 @@ def review(report, before, after, exit_code=None, tests_run=0):
     return reasons
 
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        number = float(value)
+    except OverflowError:
+        return None
+    return number if math.isfinite(number) else None
+
+
 def history_summary(rows, now, days=7, threshold=0.70):
     """Summarize one check at a time with a fixed, timezone-aware reference clock."""
     if not isinstance(now, datetime) or now.utcoffset() is None:
         raise ValueError("Use a timezone-aware reference time")
-    if (
-        isinstance(days, bool)
-        or not isinstance(days, (int, float))
-        or not math.isfinite(days)
-        or days <= 0
-    ):
+    days_value = _finite_number(days)
+    if days_value is None or days_value <= 0:
         raise ValueError("days must be a finite positive number")
-    if (
-        isinstance(threshold, bool)
-        or not isinstance(threshold, (int, float))
-        or not math.isfinite(threshold)
-        or not 0 <= threshold <= 1
-    ):
+    threshold_value = _finite_number(threshold)
+    if threshold_value is None or not 0 <= threshold_value <= 1:
         raise ValueError("threshold must be a finite fraction between 0 and 1")
     if isinstance(rows, (str, bytes, dict)) or not hasattr(rows, "__iter__"):
         raise ValueError("rows must be an iterable of observations")
+    try:
+        cutoff = now - timedelta(days=days_value)
+    except OverflowError as exc:
+        raise ValueError("days must fit the supported datetime range") from exc
     results = []
     rejected = 0
     for row in rows:
@@ -74,14 +80,14 @@ def history_summary(rows, now, days=7, threshold=0.70):
         except (ValueError, KeyError, TypeError):
             rejected += 1
             continue
-        if at >= now - timedelta(days=days):
+        if at >= cutoff:
             results.append(passed)
     rate = sum(results) / len(results) if results else None
     return {
         "samples": len(results),
         "rejected": rejected,
         "rate": rate,
-        "alert": len(results) >= 3 and rate < threshold,
+        "alert": len(results) >= 3 and rate < threshold_value,
     }
 
 
