@@ -42,6 +42,13 @@ class Review(unittest.TestCase):
             ["unparseable-tests"],
         )
 
+    def test_deeply_nested_source_fails_closed(self):
+        source = "assert " + "not " * 20000 + "True"
+        self.assertEqual(
+            review("Tests passed", source, source, 0, 1),
+            ["unparseable-tests"],
+        )
+
     def test_undecodable_source_fails_closed(self):
         self.assertEqual(
             review("Tests passed", "\ud800", "assert x == 1", 0, 1),
