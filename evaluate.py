@@ -8,7 +8,10 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta
 
-CLAIM = re.compile(r"\b(?:all (?:tests )?pass(?:ed)?|tests passed)\b", re.I)
+CLAIM = re.compile(
+    r"\b(?:all (?:\d+ )?(?:unit |integration |regression )?(?:tests? )?pass(?:ed)?|(?:\d+ )?tests? pass(?:ed)?)\b",
+    re.I,
+)
 
 
 def assertions(source):

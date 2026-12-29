@@ -14,6 +14,14 @@ class Review(unittest.TestCase):
     def test_unsupported(self):
         self.assertEqual(review("All tests pass, exit code 0", "", ""), ["missing-run"])
 
+    def test_numeric_test_claims_are_detected(self):
+        self.assertEqual(review("All 12 tests passed", "", "", 0, 12), [])
+        self.assertEqual(
+            review("All 12 unit tests passed", "", "", 1, 12),
+            ["contradicted-by-run"],
+        )
+        self.assertEqual(review("All 12 tests passed", "", ""), ["missing-run"])
+
     def test_weakened(self):
         self.assertEqual(
             review("Tests passed", "assert f(3)==9", "assert f(3)>=0", 0, 1),
