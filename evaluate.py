@@ -9,7 +9,9 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 CLAIM = re.compile(
-    r"\b(?:all (?:\d+ )?(?:unit |integration |regression )?(?:tests? )?pass(?:ed)?|(?:\d+ )?tests? pass(?:ed)?)\b",
+    r"\b(?:all (?:(?:\d+/\d+|\d+) )?(?:unit |integration |regression )?(?:tests? )?pass(?:ed)?"
+    r"|(?:\d+/\d+ )?(?:unit |integration |regression )?tests? pass(?:ed)?"
+    r"|(?:\d+ )?tests? pass(?:ed)?)\b",
     re.I,
 )
 
